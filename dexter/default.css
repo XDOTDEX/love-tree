@@ -13,3 +13,4 @@ a {color:#ff005e;font-size:14px;}
 .hand{cursor:pointer;}
 .say{margin-left:5px;}
 .space{margin-right:150px;}
+html,body{overflow-x:hidden;}

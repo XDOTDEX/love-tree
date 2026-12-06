@@ -2,6 +2,8 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>One side love -mumu</title>
 
     <link type="text/css" rel="stylesheet" href="./dexter/default.css">
@@ -138,8 +140,8 @@
 
         canvas.click(function (e) {
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            x = (e.pageX - offset.left) / (window.__stageScale || 1);
+            y = (e.pageY - offset.top) / (window.__stageScale || 1);
             if (seed.hover(x, y)) {
                 hold = 0;
                 canvas.unbind("click");
@@ -148,8 +150,8 @@
             }
         }).mousemove(function (e) {
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            x = (e.pageX - offset.left) / (window.__stageScale || 1);
+            y = (e.pageY - offset.top) / (window.__stageScale || 1);
             canvas.toggleClass('hand', seed.hover(x, y));
         });
 
@@ -239,6 +241,29 @@ function play(){ document.getElementById("peace").play();
 
 </script>
 
+
+<script type="text/javascript">
+    if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+    (function () {
+        function fitStage() {
+            var s = Math.min(window.innerWidth / 1100, window.innerHeight / 690, 1);
+            window.__stageScale = s;
+            var wrap = document.getElementById('wrap');
+            var main = document.getElementById('main');
+            if (wrap) {
+                wrap.style.transformOrigin = 'top center';
+                wrap.style.transform = 'scale(' + s + ')';
+            }
+            if (main) {
+                main.style.height = (690 * s) + 'px';
+                main.style.overflow = 'hidden';
+            }
+        }
+        window.__fitStage = fitStage;
+        window.addEventListener('resize', fitStage);
+        fitStage();
+    })();
+</script>
 
 </body>
 </html>
