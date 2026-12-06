@@ -243,25 +243,35 @@ function play(){ document.getElementById("peace").play();
 
 
 <script type="text/javascript">
-    if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
     (function () {
         function fitStage() {
-            var s = Math.min(window.innerWidth / 1100, window.innerHeight / 690, 1);
-            window.__stageScale = s;
+            var vw = window.innerWidth || document.documentElement.clientWidth || 1100;
+            var vh = window.innerHeight || 0;
+            var sc = vw / 1100;
+            if (vh >= 200) { sc = Math.min(sc, vh / 690); }
+            if (!(sc > 0.05) || !isFinite(sc)) { sc = 1; }
+            if (sc > 1) { sc = 1; }
+            window.__stageScale = sc;
             var wrap = document.getElementById('wrap');
             var main = document.getElementById('main');
             if (wrap) {
                 wrap.style.transformOrigin = 'top center';
-                wrap.style.transform = 'scale(' + s + ')';
+                wrap.style.transform = 'scale(' + sc + ')';
             }
             if (main) {
-                main.style.height = (690 * s) + 'px';
+                main.style.height = Math.max(690 * sc, 50) + 'px';
                 main.style.overflow = 'hidden';
             }
         }
         window.__fitStage = fitStage;
         window.addEventListener('resize', fitStage);
+        window.addEventListener('orientationchange', fitStage);
+        window.addEventListener('load', fitStage);
+        document.addEventListener('DOMContentLoaded', fitStage);
         fitStage();
+        setTimeout(fitStage, 300);
+        setTimeout(fitStage, 1000);
+        if (window.Telegram && Telegram.WebApp) { try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch (e) {} }
     })();
 </script>
 
