@@ -255,8 +255,9 @@ function play(){ document.getElementById("peace").play();
             var wrap = document.getElementById('wrap');
             var main = document.getElementById('main');
             if (wrap) {
-                wrap.style.transformOrigin = 'top center';
+                wrap.style.transformOrigin = 'top left';
                 wrap.style.transform = 'scale(' + sc + ')';
+                wrap.style.marginLeft = sc < 1 ? Math.max((vw - 1100 * sc) / 2, 0) + 'px' : '';
             }
             if (main) {
                 main.style.height = Math.max(690 * sc, 50) + 'px';
