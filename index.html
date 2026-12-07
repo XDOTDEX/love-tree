@@ -30,10 +30,7 @@
 </head>
 <body>
 
-<img src="https://i.postimg.cc/3RVJmyVY/icons8-music-128.png" style="position: fixed;z-index: 10001;bottom:16px;right:16px;width:56px;height:56px;" onclick="let m = document.querySelector('.song-audio-autoplay'); if (m.paused ) {m.play(); this.className = 'rotateImages'} else {m.pause(); this.className = ''}">
-<audio class="song-audio-autoplay" controls loop style="display: none;visibility: hidden">
-    <source src="./dexter/music.mp3" type="audio/mp3"/>
-</audio>
+<img id="musicIcon" src="https://i.postimg.cc/3RVJmyVY/icons8-music-128.png" style="position: fixed;z-index: 10001;bottom:16px;right:16px;width:56px;height:56px;" onclick="let m = document.getElementById('peace'); if (m.paused) { m.play(); } else { m.pause(); }">
 <style type="text/css">
     .rotateImages{
         -webkit-animation:myRotate 10s linear infinite;
@@ -235,9 +232,25 @@
 
         runAsync().start();
     })();
-    window.addEventListener("click",play);
-function play(){ document.getElementById("peace").play();
-}
+    (function () {
+    var audio = document.getElementById("peace");
+    var icon = document.getElementById("musicIcon");
+    function markPlaying() { if (icon) { icon.className = "rotateImages"; } }
+    function tryPlay() {
+        if (!audio.paused) { markPlaying(); return; }
+        var p = audio.play();
+        if (p && p.then) { p.then(markPlaying).catch(function () {}); }
+    }
+    if (window.Telegram && Telegram.WebApp) { try { Telegram.WebApp.ready(); } catch (e) {} }
+    tryPlay();
+    document.addEventListener("DOMContentLoaded", tryPlay);
+    // If the browser blocks autoplay, the song starts on the first tap/click anywhere on the page - no need to tap the music icon.
+    ["pointerdown", "touchstart", "click"].forEach(function (ev) {
+        document.addEventListener(ev, tryPlay);
+    });
+    audio.addEventListener("play", markPlaying);
+    audio.addEventListener("pause", function () { if (icon) { icon.className = ""; } });
+})();
 
 </script>
 
