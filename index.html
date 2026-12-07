@@ -244,9 +244,21 @@
     if (window.Telegram && Telegram.WebApp) { try { Telegram.WebApp.ready(); } catch (e) {} }
     tryPlay();
     document.addEventListener("DOMContentLoaded", tryPlay);
-    // If the browser blocks autoplay, the song starts on the first tap/click anywhere on the page - no need to tap the music icon.
+    // If the browser blocks autoplay, the song starts on the very first tap/click anywhere on the page.
+    // First-interaction only, and fully passive: no preventDefault, no stopPropagation - the tap keeps
+    // its normal action on the page and the music starts at the same time.
+    var firstTapArmed = true;
+    function onFirstTap(e) {
+        if (!firstTapArmed) { return; }
+        if (e && icon && e.target === icon) { return; } // the icon's own toggle handles taps on it
+        firstTapArmed = false;
+        ["pointerdown", "touchstart", "click"].forEach(function (ev) {
+            document.removeEventListener(ev, onFirstTap);
+        });
+        tryPlay();
+    }
     ["pointerdown", "touchstart", "click"].forEach(function (ev) {
-        document.addEventListener(ev, tryPlay);
+        document.addEventListener(ev, onFirstTap, { passive: true });
     });
     audio.addEventListener("play", markPlaying);
     audio.addEventListener("pause", function () { if (icon) { icon.className = ""; } });
