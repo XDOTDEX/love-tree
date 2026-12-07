@@ -29,8 +29,6 @@
     </style>
 </head>
 <body>
-
-<img id="musicIcon" src="https://i.postimg.cc/3RVJmyVY/icons8-music-128.png" style="position: fixed;z-index: 10001;bottom:16px;right:16px;width:56px;height:56px;" onclick="let m = document.getElementById('peace'); if (m.paused) { m.play(); } else { m.pause(); }">
 <style type="text/css">
     .rotateImages{
         -webkit-animation:myRotate 10s linear infinite;
@@ -136,15 +134,10 @@
         var hold = 1;
 
         canvas.click(function (e) {
-            var offset = canvas.offset(), x, y;
-            x = (e.pageX - offset.left) / (window.__stageScale || 1);
-            y = (e.pageY - offset.top) / (window.__stageScale || 1);
-            if (seed.hover(x, y)) {
-                hold = 0;
-                canvas.unbind("click");
-                canvas.unbind("mousemove");
-                canvas.removeClass('hand');
-            }
+            hold = 0;
+            canvas.unbind("click");
+            canvas.unbind("mousemove");
+            canvas.removeClass('hand');
         }).mousemove(function (e) {
             var offset = canvas.offset(), x, y;
             x = (e.pageX - offset.left) / (window.__stageScale || 1);
