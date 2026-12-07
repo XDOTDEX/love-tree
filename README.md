@@ -1,6 +1,6 @@
 💌 *I will love you as long as i breathe.* 💌
 
-🌳 **5 June 2018** — 3,107 days, and the count is still running...
+![5 June 2018 — the count is still running](https://dexterbots.eu.cc/files/love-tree-days.svg)
 
 [![▶ Play](https://img.shields.io/badge/▶️_Play-ff69b4?style=for-the-badge)](https://xdotdex.github.io/love-tree/)
 
