@@ -5,7 +5,7 @@
 [![▶ Play](https://img.shields.io/badge/▶️_Play-ff69b4?style=for-the-badge)](https://xdotdex.github.io/love-tree/)
 
 <p align="center">
-  <img src="https://dexterbots.eu.cc/files/love-tree-typing-v2.svg?v=2" alt="Love is like a tree. It does not grow in a day. It grows quietly, day after day — with care, with patience, with time. Some feelings never need a name, and they never ask for anything back. They just keep growing, leaf by leaf, heart by heart, for as long as there is breath.">
+  <img src="https://dexterbots.eu.cc/files/love-tree-typing-v2.svg?v=3" alt="Love is like a tree. It does not grow in a day. It grows quietly, day after day — with care, with patience, with time. Some feelings never need a name, and they never ask for anything back. They just keep growing, leaf by leaf, heart by heart, for as long as there is breath.">
 </p>
 
 <img width="720" alt="A tree full of hearts — love grows when it is cared for" src="https://dexterbots.eu.cc/files/love-tree.gif?v=3" />
